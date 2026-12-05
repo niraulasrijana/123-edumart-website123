@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Communication | EduSmart</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet">
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <div>
+                <h2>EduSmart</h2>
+                <span>Institute Management</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a>
+            <a href="students.html"><i class="fa-solid fa-users"></i> Students</a>
+            <a href="teachers.html"><i class="fa-solid fa-chalkboard-user"></i> Teachers</a>
+            <a href="academics.html"><i class="fa-solid fa-book"></i> Academics</a>
+            <a href="attendence.html"><i class="fa-solid fa-calendar-check"></i> Attendance</a>
+            <a href="assignment.html"><i class="fa-solid fa-file-lines"></i> Assignments</a>
+            <a href="exams.html"><i class="fa-solid fa-clipboard-list"></i> Exams & Results</a>
+            <a href="live-classes.html"><i class="fa-solid fa-video"></i> Live Classes</a>
+            <a href="communication.html" class="active">
+                <i class="fa-solid fa-comments"></i> Communication
+            </a>
+            <a href="ai-assistant.html"><i class="fa-solid fa-robot"></i> AI Assistant</a>
+            <a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="admin-profile">
+                <div class="avatar">AU</div>
+                <div>
+                    <strong>Admin User</strong>
+                    <span>Administrator</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <button class="menu-toggle" onclick="toggleSidebar()">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div class="topbar-title">
+                <h2>Communication</h2>
+                <p>Chat and collaborate with your team</p>
+            </div>
+
+            <div class="topbar-actions">
+                <button class="icon-btn">
+                    <i class="fa-regular fa-bell"></i>
+                </button>
+                <div class="top-avatar">AU</div>
+            </div>
+        </header>
+
+        <section class="page-content">
+
+            <!-- STATISTICS -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-message"></i>
+                    </div>
+                    <div>
+                        <p>Total Messages</p>
+                        <h3 id="totalMessages">0</h3>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+                    <div>
+                        <p>Unread Messages</p>
+                        <h3 id="unreadMessages">0</h3>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-circle-user"></i>
+                    </div>
+                    <div>
+                        <p>Online Users</p>
+                        <h3 id="onlineUsers">3</h3>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">
+                        <i class="fa-solid fa-video"></i>
+                    </div>
+                    <div>
+                        <p>Upcoming Meetings</p>
+                        <h3 id="meetingCount">0</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TABS -->
+            <div class="communication-tabs">
+                <button type="button" class="tab-btn active"
+                    data-tab="chat" onclick="showTab('chat', this)">
+                    <i class="fa-solid fa-comments"></i> Internal Chat
+                </button>
+
+                <button type="button" class="tab-btn"
+                    data-tab="meetings" onclick="showTab('meetings', this)">
+                    <i class="fa-solid fa-video"></i> Meetings
+                </button>
+
+                <button type="button" class="tab-btn"
+                    data-tab="announcements" onclick="showTab('announcements', this)">
+                    <i class="fa-solid fa-bullhorn"></i> Announcements
+                </button>
+            </div>
+
+            <!-- CHAT TAB -->
+            <section class="tab-content active" id="chat">
+                <div class="chat-container">
+
+                    <div class="contacts-panel">
+                        <div class="contacts-heading">
+                            <h3>Messages</h3>
+                            <button type="button" onclick="newChat()" title="New Chat">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                        </div>
+
+                        <div class="search-box">
+                            <i class="fa-solid fa-search"></i>
+                            <input type="text" placeholder="Search people or groups..."
+                                oninput="searchContacts(this.value)">
+                        </div>
+
+                        <div class="contact-list" id="contactList"></div>
+                    </div>
+
+                    <div class="chat-panel">
+                        <div class="chat-header">
+                            <div class="contact-avatar blue-bg" id="chatAvatar">RS</div>
+
+                            <div>
+                                <h3 id="chatName">Rahul Sharma</h3>
+                                <p id="chatStatus">Online</p>
+                            </div>
+
+                            <div class="chat-header-actions">
+                                <button type="button" onclick="startCall()"
+                                    title="Start video meeting">
+                                    <i class="fa-solid fa-video"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="messages-area" id="messagesArea">
+                            <div class="date-divider">Start conversation</div>
+                        </div>
+
+                        <form class="message-form" id="messageForm">
+                            <input type="text" id="messageInput"
+                                placeholder="Type your message..." autocomplete="off" required>
+
+                            <button type="submit">
+                                <i class="fa-solid fa-paper-plane"></i> Send
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- MEETINGS TAB -->
+            <section class="tab-content" id="meetings">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Meetings</h2>
+                        <p>Create and join meetings with your team</p>
+                    </div>
+
+                    <button type="button" class="primary-btn"
+                        onclick="openMeetingModal()">
+                        <i class="fa-solid fa-plus"></i> Create Meeting
+                    </button>
+                </div>
+
+                <div class="meeting-grid" id="meetingGrid"></div>
+            </section>
+
+            <!-- ANNOUNCEMENTS TAB -->
+            <section class="tab-content" id="announcements">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Announcements</h2>
+                        <p>Share important institute updates</p>
+                    </div>
+
+                    <button type="button" class="primary-btn"
+                        onclick="createAnnouncement()">
+                        <i class="fa-solid fa-plus"></i> New Announcement
+                    </button>
+                </div>
+
+                <div class="announcement-list" id="announcementList"></div>
+            </section>
+
+        </section>
+    </main>
+</div>
+
+<!-- CREATE MEETING MODAL -->
+<div class="modal" id="meetingModal">
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <div>
+                <h2>Create New Meeting</h2>
+                <p>Schedule a meeting with your team</p>
+            </div>
+
+            <button type="button" class="close-btn" onclick="closeMeetingModal()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <form id="meetingForm">
+            <label for="meetingTitle">Meeting Title</label>
+            <input type="text" id="meetingTitle"
+                placeholder="Enter meeting title" required>
+
+            <label for="meetingParticipants">Participants</label>
+            <input type="text" id="meetingParticipants"
+                placeholder="Example: Teachers, Staff" required>
+
+            <div class="form-row">
+                <div>
+                    <label for="meetingDate">Date</label>
+                    <input type="date" id="meetingDate" required>
+                </div>
+
+                <div>
+                    <label for="meetingTime">Time</label>
+                    <input type="time" id="meetingTime" required>
+                </div>
+            </div>
+
+            <label for="meetingDescription">Description</label>
+            <textarea id="meetingDescription"
+                placeholder="Enter meeting details"></textarea>
+
+            <div class="modal-actions">
+                <button type="button" class="cancel-btn"
+                    onclick="closeMeetingModal()">Cancel</button>
+
+                <button type="submit" class="primary-btn">
+                    Create Meeting
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
